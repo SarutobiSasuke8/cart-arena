@@ -1,0 +1,35 @@
+{
+  "name": "cart-arena",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Gutter Prix: a solo cart-battle arena in the browser. Phase 1 drive slice.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "smoke": "node scripts/browser-smoke.mjs",
+    "smoke:evidence": "node scripts/browser-smoke.mjs --evidence",
+    "smoke:dist": "npm run build && node scripts/browser-smoke.mjs --dist",
+    "verify": "npm run typecheck && npm run test && npm run smoke && npm run smoke:dist"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
