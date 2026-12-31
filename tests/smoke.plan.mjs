@@ -110,7 +110,8 @@ export default async function plan(ctx) {
     const after = await state();
     const along = (after.x - before.x) * Math.sin(before.h) - (after.z - before.z) * Math.cos(before.h);
     expect(along > 2, `moved ${along.toFixed(2)} along its nose`);
-    expect(after.input.throttle === 0, "throttle stuck on after the key came up");
+    // The game reads its input once a frame, so give a slow machine a frame or two.
+    await waitFor(async () => (await state()).input.throttle === 0, "the throttle to let go after the key came up", 2000);
     return `moved ${along.toFixed(1)} units forward`;
   });
 

@@ -60,12 +60,15 @@ export function createSeeker() {
         return { throttle: 0, brake: true, steer: reverseSteer, distance, error };
       }
 
+      // Slow for sharp turns, and slow on the way in: several targets sit
+      // close to an open edge, and a slow machine reacts late.
       let limit = off > 1.2 ? 4.5 : off > 0.5 ? 8 : 15;
-      if (distance < 7) limit = Math.min(limit, 7);
+      if (distance < 10) limit = Math.min(limit, 4 + distance * 0.35);
       const steer = error > 0.07 ? 1 : error < -0.07 ? -1 : 0;
       return {
         throttle: state.forward < limit ? 1 : 0,
-        brake: state.forward > limit + 4,
+        // Brake in a straight line only. Braking in a turn is a slide.
+        brake: steer === 0 && state.forward > limit + 3,
         steer,
         distance,
         error,
